@@ -1,4 +1,5 @@
-"""Read-only report of possible AWS waste in one region."""
+ """Report possible AWS waste in one region and email it through SNS."""
+import os
 from datetime import datetime, timedelta, timezone
 
 import boto3
@@ -59,6 +60,16 @@ def build_report():
         lines.append(f"\n{title}: {len(items)}")
         lines.extend(f"  - {item}" for item in items)
     return "\n".join(lines)
+
+
+def lambda_handler(event, context):
+    report = build_report()
+    boto3.client("sns").publish(
+        TopicArn=os.environ["TOPIC_ARN"],
+        Subject="AWS waste report",
+        Message=report,
+    )
+    return report
 
 
 if __name__ == "__main__":
