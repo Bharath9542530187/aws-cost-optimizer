@@ -4,22 +4,17 @@ A serverless tool that emails a daily report of possible AWS waste.
 
 ## Architecture
 
-```text
-EventBridge Scheduler (7 PM IST)
-  |
-  v
-AWS Lambda (Python, boto3)
-  |-- checks unattached EBS volumes
-  |-- checks unused Elastic IPs
-  |-- checks low-CPU EC2 instances (CloudWatch)
-  |
-  v
-Amazon SNS
-  |
-  v
-Email report
-```
 
+```mermaid
+flowchart TD
+    A[EventBridge Scheduler<br/>7 PM IST] --> B[AWS Lambda<br/>Python]
+    B --> C[Check unattached<br/>EBS volumes]
+    C --> D[Check unused<br/>Elastic IPs]
+    D --> E[Check low CPU<br/>EC2 instances]
+    E --> F[Build waste report]
+    F --> G[Amazon SNS]
+    G --> H[Email report]
+```
 ## What it checks
 
 - EBS volumes not attached to any instance
