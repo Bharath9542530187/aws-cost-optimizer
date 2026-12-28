@@ -1,4 +1,4 @@
- # AWS Cost Waste Detection Tool
+ # AWS Cost Waste Detection Tool #
 
 A serverless tool that emails a daily report of possible AWS waste.
 
