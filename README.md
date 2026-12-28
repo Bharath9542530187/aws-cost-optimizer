@@ -23,8 +23,7 @@ flowchart TD
 
 ## Tools used
 Python (boto3), AWS Lambda, Amazon EventBridge Scheduler, Amazon SNS,
-AWS IAM, Amazon CloudWatch, Git and GitHub
-
+AWS IAM, Amazon CloudWatch.
 ## Setup
 1. Create an SNS topic and confirm an email subscription.
 2. Create a Python Lambda function with `src/waste_report.py`.
