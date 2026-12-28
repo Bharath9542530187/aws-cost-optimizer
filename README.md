@@ -24,3 +24,6 @@ Create a Python Lambda function with src/waste_report.py. Set the handler to was
 Add the environment variable TOPIC_ARN and set the timeout to 1 minute.
 Give the role AmazonEC2ReadOnlyAccess, CloudWatchReadOnlyAccess, AWSLambdaBasicExecutionRole and sns:Publish on the topic.
 Create an EventBridge schedule with cron 0 19 * * ? * (time zone Asia/Kolkata).
+
+## Architecture diagram
+![Architecture](docs/architecture.png)
